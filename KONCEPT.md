@@ -65,3 +65,28 @@ helt), så godkännandet görs som skriftlig hård självkritik här i stället:
 (c) Teknisk risk: låg – två tal, ett canvas, inga beroenden. Högsta risken är
     0-px-scroll i stående telefon; scenen flexar och knapparna är kompakta.
 Slutsats: GO (återbesöks vid testpunkterna 1–3).
+## TESTPLAN – resultat (körda 2026-12-02)
+Mätbara krav och utfall, alla mätta med riktig webbläsare (CDP, touch-emulering):
+1. Spelbart med bara fingrar: HEL RONDA med `Input.dispatchTouchEvent` (touch, inte klick)
+   – 15/15 stjärnor (L1 [5,0,0], L2 [5,5,0], L3 [5,5,5]), BFS-drivna tryck på +/-.
+2. Alting ryms: scrollWidth-innerWidth = 0 och scrollHeight-innerHeight = 0 vid
+   1024×768, 768×1024, 390×844 och 1440×900 – både startskärm och spelläge.
+3. Knappar: inga synliga kontroller under 44×44 px på någon storlek (pil 64×56 / 56×52,
+   ljud 48×48, nivå 96×44).
+4. Kottens hörn: katalogens officiella mätsnutt (inkl. canvas-pixelkanter) = TRÄFFFRI i
+   9 av 9 kombinationer (start/spel/slut × 3 storlekar). Fynd och fix: telefonmediaqueryn
+   satte padding-left:12px på #hud/#spel och slog ut hörnet – paddingen ligger kvar på 92px.
+5. Röst: 54/54 meningar har förinspelad mp3 (mp3.py, sv-SE-SofieNeural, -4%);
+   `grep -c speechSynthesis` = 0; 39 mp3-anrop räknade under en hel runda;
+   fråga, intro, hint (efter 10 tryck), beröm och slutrad visas også som text (tyst läge).
+6. Fel svar: omkrets rätt men yta fel på nivå 3 ger INGET stjärna, ingen "Bra!"-text,
+   silret står kvar – mätt med fixture (5×2 → omkrets 14, yta 10).
+7. verify.cjs mot handskriven facitlista (nivåernas 15 mål, talordstabellen): 0 fel.
+   Fynd via faciten: målparet (omkrets 16, yta 6) var omöjligt att nå i 1–12 × 1–9 –
+   bytt till (10, 6), unikt och nåbart.
+8. Kodsnutten: round_start, level 1/2/3, hint, round_done 7→100% loggade via kotten.js-spy.
+9. Kortbild: rå skärmdump 1200×900 (mid-mål med blommorna i blom + "Bra!"-raden),
+   ingen pålagd text, ingen ram, ingen meny.
+10. Version: skolappar:version 1 / skolappar:updated 2026-12-02 + diskret versionsrad
+    på startskärmen (krävs av get_skill skolappar-bygg steg 12).
+Fram till publicering: Kotten-hörn-ofixen ovan + versionsraden = iteration driven av test.
