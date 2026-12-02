@@ -25,31 +25,6 @@ function skicka(ev, extra) {
   if (window.skolappar && window.skolappar.event) window.skolappar.event(ev, extra);
 }
 
-/* ---------- Kotten (samma figur som i hela familjen) ---------- */
-function kotten(uttryck) {
-  const mun = {
-    glad: 'M40 62 q20 16 40 0', tanker: 'M44 64 q16 8 32 -2',
-    hejar: 'M38 60 q22 22 44 0', firar: 'M36 58 q24 26 48 0',
-    nyfiken: 'M46 64 a10 10 0 0 0 20 0'
-  }[uttryck] || 'M40 62 q20 16 40 0';
-  const blick = uttryck === 'tanker' ? 'translate(-4,-3)' : uttryck === 'nyfiken' ? 'translate(4,2)' : '';
-  return `<svg viewBox="0 0 120 120" role="img" aria-label="Kotten">
-    <ellipse cx="60" cy="46" rx="30" ry="34" fill="#8A5A33"/>
-    <ellipse cx="60" cy="40" rx="24" ry="26" fill="#A97245"/>
-    <path d="M30 30 q6 -18 20 -14 q-2 12 -8 18z" fill="#8A5A33"/>
-    <path d="M90 30 q-6 -18 -20 -14 q2 12 8 18z" fill="#8A5A33"/>
-    <circle cx="60" cy="86" r="20" fill="#8A5A33"/>
-    <circle cx="60" cy="84" r="16" fill="#A97245"/>
-    <g transform="${blick}">
-      <circle cx="48" cy="44" r="9" fill="#fff"/><circle cx="72" cy="44" r="9" fill="#fff"/>
-      <circle cx="48" cy="45" r="4.6" fill="#2C2A26"/><circle cx="72" cy="45" r="4.6" fill="#2C2A26"/>
-    </g>
-    <circle cx="36" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <circle cx="84" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <path d="${mun}" stroke="#5C3A20" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg>`;
-}
-
 /* ---------- rabatten ritas i kod ---------- */
 function layout() {
   const r = scen.getBoundingClientRect();
@@ -175,9 +150,6 @@ function startaBild(tyst) {
   $('#fragText').textContent = D.fraga(u);
   $('#svarText').textContent = '';
   $('#svarText').className = '';
-  $('#kotte').innerHTML = kotten('tanker');
-  $('#kotte').className = 'hopp';
-  setTimeout(function () { $('#kotte').className = ''; }, 300);
   visaPrickar();
   uppdateraLasare();
   layout();
@@ -226,14 +198,10 @@ function maletNatt() {
   const txt = D.bra(uppgift());
   $('#svarText').textContent = txt;
   $('#svarText').className = 'ratt';
-  $('#kotte').innerHTML = kotten('firar');
-  $('#kotte').className = 'hopp';
   tala(txt);
   skicka('round_done', Math.round((S.samling / (D.nivaer.length * D.FIGURER)) * 100));
   visaPrickar();
   setTimeout(function () {
-    $('#kotte').className = '';
-    $('#kotte').innerHTML = kotten('glad');
     if ($('#spel').hidden) return;
     if (!S.klar) return;
     S.i += 1;
@@ -245,7 +213,6 @@ function maletNatt() {
 function klartNiva() {
   const sista = S.niva === D.nivaer.length - 1;
   $('#ruta').hidden = false;
-  $('#rutaKotte').innerHTML = kotten(sista ? 'firar' : 'hejar');
   $('#rutaText').textContent = sista ? D.FRASER.klar : D.FRASER.klarniva;
   $('#rutaSiffra').textContent =
     'Du har ' + S.stjarnor.reduce(function (a, b) { return a + b; }, 0) + ' av ' +
@@ -260,7 +227,6 @@ function starta() {
   $('#startskarm').hidden = true;
   $('#hud').hidden = false;
   $('#spel').hidden = false;
-  $('#kotte').innerHTML = kotten('glad');
   startaNiva(0);
   layout();
   tala(D.FRASER.start);
@@ -271,8 +237,6 @@ function init() {
   duk = $('#duk');
   ctx = duk.getContext('2d');
   scen = $('#scen');
-  $('#kotte').innerHTML = kotten('glad');
-  $('#startkotte').innerHTML = kotten('glad');
 
   $('#spela').addEventListener('click', starta);
   $('#lenMinus').addEventListener('click', function () { steg('L', -1); });
@@ -318,7 +282,7 @@ function init() {
 
   window.__game = {
     S: S, starta: starta, startaNiva: startaNiva, steg: steg, niva: niva,
-    uppgift: uppgift, omkrets: omkrets, yta: yta, malOk: malOk, kotten: kotten
+    uppgift: uppgift, omkrets: omkrets, yta: yta, malOk: malOk
   };
 }
 

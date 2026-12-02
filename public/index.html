@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Blomrabatten – omkrets och area, åk 4–6</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="skolappar:version" content="1">
+<meta name="skolappar:version" content="2">
 <meta name="skolappar:updated" content="2026-12-02">
 <meta name="description" content="Blomrabatten i matematik åk 4–6: ställ in längd och bredd så att rabatten får rätt omkrets och rätt area. Målen läses upp med förinspelad röst.">
 <meta name="theme-color" content="#FBF7EF">
@@ -16,7 +16,6 @@
 <body>
 <div id="startskarm">
   <div class="startinre">
-    <div id="startkotte" aria-hidden="true"></div>
     <h1>Blomrabatten</h1>
     <p class="starttext">Kotten vill ha en blomrabatt. Barnet ställer in längd och bredd på rabatten och ser omgående hur omkretsen och ytan ändras – ett tryck på pilarna räcker. Nivå 1 har rätt omkrets, nivå 2 rätt yta (en blomma per ruta) och nivå 3 båda samtidigt. När talen stämmer firar Kotten och rabatten fylls med blommor. Fel kostar inget: tallen svarar direkt så barnet kan pröva om.</p>
     <button id="spela" class="play" type="button">Spela</button>
@@ -27,7 +26,7 @@
       <p>Appen tränar de två måtten var för sig och sedan tillsammans: omkretsen räknar kanten runt (2 × (längd + bredd)) och ytan räknar rutorna inuti (längd × bredd). Måtten svarar i samma ögonblick som pilen trycks, så sambandet mellan måtten och talen syns i stället för att läsas. Nivå 3 ger två villkor samtidigt, vilket brukar vara den svårögda delen av provuppgifterna.</p>
       <p>Målen läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Kunskapskravet är citerat ordagrant ur Skolverket, Lgr22. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
     </div>
-    <p class="version">Version 1 · uppdaterad 2026-12-02</p>
+    <p class="version">Version 2 · uppdaterad 2026-12-02</p>
   </div>
 </div>
 
@@ -42,7 +41,6 @@
   <p id="fragText" aria-live="polite"></p>
   <div id="scen" role="img" aria-label="Blomrabatten">
     <canvas id="duk"></canvas>
-    <div id="kotte" aria-hidden="true"></div>
   </div>
   <div id="lasare">
     <span id="lasOmk" class="las">Omkrets: 11 cm</span>
@@ -69,7 +67,7 @@
 
 <div id="ruta" hidden>
   <div class="ruteinre">
-    <div id="rutaKotte" aria-hidden="true"></div>
+    <div id="rutaKotte" aria-hidden="true"><img src="kotten/jublar.svg" alt="" width="72" height="72"></div>
     <p id="rutaText"></p>
     <div id="rutaSiffra"></div>
     <button id="rutaKnapp" type="button" aria-label="Nästa nivå">▶</button>

@@ -18,7 +18,6 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 /* ---------- startskärm ---------- */
 #startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
 .startinre{max-width:680px;width:100%;text-align:center;padding:8px 4px 20px}
-#startkotte svg{width:104px;height:104px;display:block;margin:0 auto 4px}
 h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 .starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0}
 .starttext.liten{color:var(--damp);font-size:.95rem}
@@ -45,10 +44,6 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 #fragText{font-size:1.25rem;line-height:1.35;margin:2px 0 0;font-weight:600;max-width:940px}
 #scen{flex:1 1 auto;position:relative;min-height:150px;background:#fff;border:2px solid var(--kant);border-radius:16px;overflow:hidden}
 #duk{display:block;width:100%;height:100%}
-#kotte{position:absolute;width:64px;height:64px;right:12px;bottom:6px;pointer-events:none}
-#kotte svg{width:100%;height:100%;display:block}
-#kotte.hopp{animation:hopp .28s ease}
-@keyframes hopp{0%,100%{margin-top:0}45%{margin-top:-14px}}
 
 #lasare{display:flex;gap:12px;flex-wrap:wrap}
 .las{flex:1 1 200px;text-align:center;font-size:1.2rem;font-weight:700;background:#fff;
@@ -71,13 +66,12 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 /* ---------- slutruta ---------- */
 #ruta{position:fixed;inset:0;background:var(--papper);display:grid;place-items:center;z-index:60;padding:20px}
 .ruteinre{text-align:center;max-width:520px}
-#rutaKotte svg{width:96px;height:96px;margin:0 auto 8px}
+#rutaKotte img{display:block;width:72px;height:72px;margin:0 auto 8px}
 #rutaText{font-size:1.4rem;font-weight:700;margin:.4rem 0}
 #rutaSiffra{font-size:1.1rem;color:var(--damp);margin-bottom:14px}
 #rutaKnapp{min-height:64px;min-width:200px;font-size:1.5rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 30px}
 
 @media (prefers-reduced-motion: reduce){
-  #kotte.hopp{animation:none}
   .las.mal{animation:none;border-color:var(--guld);box-shadow:0 0 0 4px rgba(232,185,74,.35)}
 }
 @media (max-width:700px){
@@ -85,7 +79,6 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
      tomma 80×80 i hörnet – därför ingen padding-left-här-mindre) */
   #fragText{font-size:1.06rem}
   #scen{min-height:130px}
-  #kotte{width:48px;height:48px}
   .las{font-size:1.02rem;padding:6px 8px}
   .pil{min-width:56px;min-height:52px}
   .varde{font-size:1.5rem}
