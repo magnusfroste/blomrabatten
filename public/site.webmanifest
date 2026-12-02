@@ -1,0 +1,16 @@
+{
+  "name": "Blomrabatten – omkrets och area, åk 4–6",
+  "short_name": "Blomrabatten",
+  "description": "Ställ in längd och bredd så att rabatten får rätt omkrets och rätt area.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7EF",
+  "theme_color": "#2E7D4F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

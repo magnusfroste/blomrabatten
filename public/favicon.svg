@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Blomrabatten">
+  <rect width="512" height="512" rx="112" fill="#2E7D4F"/>
+  <rect x="72" y="140" width="368" height="232" rx="26" fill="#EADCC4"/>
+  <rect x="72" y="140" width="368" height="232" rx="26" fill="none" stroke="#FBF7EF" stroke-width="16"/>
+  <path d="M194 140 V372 M318 140 V372 M72 256 H440" stroke="#C9BFA9" stroke-width="12"/>
+  <circle cx="318" cy="200" r="46" fill="#F2A0B5"/>
+  <circle cx="318" cy="200" r="22" fill="#E8B94A"/>
+  <circle cx="194" cy="314" r="46" fill="#F2A0B5"/>
+  <circle cx="194" cy="314" r="22" fill="#E8B94A"/>
+</svg>
